@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+dist/
+build/
+.env
+.npm
+package-lock.json (if desired to keep, but usually kept. user said "all except node_modules")
