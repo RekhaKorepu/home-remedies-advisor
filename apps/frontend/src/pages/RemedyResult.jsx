@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate, Link } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
   ArrowLeft, Clock, ShoppingBasket, Info, 
@@ -10,7 +10,6 @@ import {
 const RemedyResult = () => {
   const { token } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   const query = new URLSearchParams(location.search);
   const remedyId = query.get('id');
   const isSimulated = query.get('simulated') === 'true';
@@ -66,7 +65,7 @@ const RemedyResult = () => {
     );
   }
 
-  const { remedies, dietaryAdvice, lifestyleTips, doctorWarning, summary } = data.remedies;
+  const { remedies, dietaryAdvice, lifestyleTips, doctorWarning, summary, generationSource } = data.remedies;
 
   return (
     <div className="min-h-screen pt-24 pb-20 bg-slate-50">
@@ -80,6 +79,17 @@ const RemedyResult = () => {
             <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
               <Sparkles className="text-emerald-600" /> Your Remedies are Ready!
             </h1>
+            <div className="mt-3 flex gap-2">
+              {generationSource === 'AI' ? (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <Sparkles className="w-3.5 h-3.5" /> AI Generated (Gemini 3.1)
+                </span>
+              ) : generationSource === 'Fallback' ? (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                  <Info className="w-3.5 h-3.5" /> Local Fallback Database
+                </span>
+              ) : null}
+            </div>
           </div>
           <button onClick={() => window.print()} className="btn-secondary flex items-center gap-2 w-fit">
             <Printer className="w-5 h-5" /> Save as PDF

@@ -27,7 +27,8 @@ const HealthIntakeForm = () => {
 
   const illnesses = [
     'Cold', 'Fever', 'Headache', 'Cough', 'Indigestion', 
-    'Sore Throat', 'Acidity', 'Back Pain', 'Muscle Ache', 'Allergy'
+    'Sore Throat', 'Acidity', 'Back Pain', 'Muscle Ache', 'Allergy',
+    'Constipation', 'Nausea', 'Diarrhea', 'Insomnia', 'Toothache'
   ];
 
   const symptomOptions = [
