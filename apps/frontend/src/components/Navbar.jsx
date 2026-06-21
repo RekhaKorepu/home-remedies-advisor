@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { user, signOut } = useAuth();
+  const { user, logout } = useAuth();
   const location = useLocation();
 
   useEffect(() => {
@@ -67,7 +67,7 @@ const Navbar = () => {
                   <span className="max-w-[100px] truncate">{user.name}</span>
                 </div>
                 <button 
-                  onClick={signOut}
+                  onClick={logout}
                   className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
                   title="Sign Out"
                 >
@@ -134,7 +134,7 @@ const Navbar = () => {
               ))}
               <hr className="border-slate-100" />
               <button 
-                onClick={() => { signOut(); setIsOpen(false); }}
+                onClick={() => { logout(); setIsOpen(false); }}
                 className="text-red-500 font-semibold p-2 flex items-center gap-3"
               >
                 <LogOut className="w-5 h-5" />

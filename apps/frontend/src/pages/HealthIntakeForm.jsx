@@ -51,6 +51,10 @@ const HealthIntakeForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formData.symptoms.length === 0) {
+      setError('Please select at least one symptom');
+      return;
+    }
     setLoading(true);
     setError('');
 
@@ -69,9 +73,13 @@ const HealthIntakeForm = () => {
 
       const data = await response.json();
 
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to generate remedies');
+      }
+
       // Navigate to results page with the ID and optional mock reason
       let queryParams = `?id=${data.id}`;
-      if (data.data.isMock) {
+      if (data.data && data.data.isMock) {
         queryParams += `&simulated=true&reason=${encodeURIComponent(data.data.reason)}`;
       }
       navigate(`/remedies/result${queryParams}`);
